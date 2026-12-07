@@ -16,6 +16,13 @@ function $(id) { return document.getElementById(id); }
 
 function mostrarMsg(id, texto) {
   $(id).textContent = texto;
+  // mensagens de andamento/sucesso em verde, erros em vermelho
+  let andamento = ["Pronto", "Gravando", "Transcrevendo", "Analisando", "Gerando"];
+  let ehAndamento = false;
+  for (let i = 0; i < andamento.length; i++) {
+    if (texto.indexOf(andamento[i]) == 0) ehAndamento = true;
+  }
+  $(id).style.color = ehAndamento ? "#1f7a5a" : "#a61b1b";
 }
 
 // ---------- tratamento de erros (usado pelos 3 servicos) ----------
@@ -174,7 +181,8 @@ async function analisarFoto() {
 
 // ---------- SERVICO 3: TEXTO / LLM (plano semanal) ----------
 var REGRAS = "Você é o assistente do NutriPlan e só ajuda com planejamento alimentar para adultos. " +
-  "Gere um cardápio de 7 dias (café, almoço, jantar e lanches) em português, com calorias aproximadas por refeição e uma lista de compras. " +
+  "Gere um cardápio de 7 dias em português e uma lista de compras curta. " +
+  "Escreva em texto simples, SEM tabelas e SEM asteriscos: um bloco por dia, no formato 'Dia 1: Café: ... (kcal) | Almoço: ... | Lanche: ... | Jantar: ...'. Seja objetivo. " +
   "Respeite as restrições e use os alimentos disponíveis quando fizer sentido. " +
   "RECUSE pedidos de diagnóstico, tratamento de doenças, dietas extremas, jejum prolongado, emagrecimento muito rápido ou menos de 1200 kcal por dia, " +
   "e qualquer assunto que não seja alimentação: nesses casos responda que não pode ajudar e recomende procurar um nutricionista ou médico. " +
@@ -217,6 +225,7 @@ async function gerarPlano() {
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + pegarChave() },
         body: JSON.stringify({
           model: modelo,
+          max_completion_tokens: 6000,
           messages: [{ role: "system", content: REGRAS }, { role: "user", content: pedido }]
         })
       });
