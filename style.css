@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 12px; background: #f6f8f4; color: #222; }
+#aviso { background: #fff3cd; border: 1px solid #e0c060; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+.caixa { background: #fff; border: 1px solid #ccd5cf; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+.linha { display: flex; gap: 8px; }
+input[type=text], input[type=number], input[type=password], select, textarea { width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 8px; }
+textarea { height: 80px; }
+button { background: #1f7a5a; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; margin-right: 6px; }
+button:disabled { opacity: .5; }
+.msg { color: #a61b1b; min-height: 1em; }
+.aviso-peq { font-size: 0.85em; color: #555; }
+#plano, .hist { white-space: pre-wrap; }
+.hist { border-top: 1px solid #ddd; padding: 6px 0; }

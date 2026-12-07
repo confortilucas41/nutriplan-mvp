@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriPlan MVP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="aviso">⚠ Os resultados deste sistema são gerados por IA e podem conter erros ou imprecisões. Não substituem a avaliação de um nutricionista.</div>
+
+<h1>NutriPlan</h1>
+<p>Plano alimentar semanal com apoio de IA (voz, foto e texto). Apenas para maiores de 18 anos.</p>
+
+<div class="caixa">
+  <h3>0. Chave de API do Groq</h3>
+  <input type="password" id="chave" placeholder="cole a chave aqui (fica só na memória da página)">
+</div>
+
+<div class="caixa">
+  <h3>1. Seus dados</h3>
+  <div class="linha">
+    <input type="number" id="idade" placeholder="Idade">
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <input type="number" id="altura" placeholder="Altura (cm)">
+  </div>
+  <select id="objetivo">
+    <option>Emagrecer de forma saudável</option>
+    <option>Manter o peso</option>
+    <option>Ganhar massa muscular</option>
+  </select>
+  <p class="aviso-peq">Não informe nome, CPF, telefone ou e-mail. Dados de saúde exigem cuidado.</p>
+</div>
+
+<div class="caixa">
+  <h3>2. Serviço de ÁUDIO: fale suas restrições e preferências</h3>
+  <button id="btnGravar" onclick="gravar()">Gravar</button>
+  <button id="btnParar" onclick="pararGravacao()" disabled>Parar e transcrever</button>
+  <p id="msgAudio" class="msg"></p>
+  <textarea id="restricoes" placeholder="Restrições e preferências (a transcrição aparece aqui; você pode corrigir)"></textarea>
+</div>
+
+<div class="caixa">
+  <h3>3. Serviço de VISÃO: foto dos alimentos que você tem em casa</h3>
+  <p class="aviso-peq">Evite fotos com pessoas ou documentos.</p>
+  <input type="file" id="foto" accept="image/*">
+  <button id="btnFoto" onclick="analisarFoto()">Identificar alimentos</button>
+  <p id="msgFoto" class="msg"></p>
+  <textarea id="ingredientes" placeholder="Alimentos identificados (revise e corrija se precisar)"></textarea>
+</div>
+
+<div class="caixa">
+  <h3>4. Serviço de TEXTO (LLM): gerar o plano</h3>
+  <label><input type="checkbox" id="revisao"> Entendo que o plano é gerado por IA e que deve ser revisado por um nutricionista antes de ser seguido.</label><br>
+  <button id="btnPlano" onclick="gerarPlano()">Gerar plano semanal</button>
+  <p id="msgPlano" class="msg"></p>
+</div>
+
+<div class="caixa" id="areaPlano" style="display:none">
+  <h3>Plano gerado (por IA, revisar com profissional)</h3>
+  <div id="plano"></div>
+</div>
+
+<div class="caixa">
+  <h3>Histórico da sessão</h3>
+  <div id="historico">Nada ainda.</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
